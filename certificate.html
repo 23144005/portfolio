@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Certificates</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:#f5efe6;
+    overflow-x:hidden;
+}
+
+/* BACKGROUND ANIMATION */
+.bg span {
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(166,124,82,0.2);
+    border-radius:50%;
+    animation: float 12s infinite;
+}
+
+.bg span:nth-child(1){ top:10%; left:20%; }
+.bg span:nth-child(2){ top:60%; left:70%; }
+.bg span:nth-child(3){ top:40%; left:10%; }
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-80px);}
+}
+
+/* NAVBAR */
+header {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 50px;
+    background: rgba(62,47,47,0.9);
+    color:white;
+    position:sticky;
+    top:0;
+}
+
+.logo { font-size:22px; font-weight:bold; }
+
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+}
+
+/* TITLE */
+h1 {
+    text-align:center;
+    margin:30px;
+    color:#3e2f2f;
+}
+
+/* GRID */
+.gallery {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(250px,1fr));
+    gap:20px;
+    padding:20px;
+}
+
+/* CARD */
+.card {
+    position:relative;
+    overflow:hidden;
+    border-radius:12px;
+}
+
+.card img {
+    width:100%;
+    display:block;
+    transition:0.4s;
+}
+
+.card:hover img {
+    transform:scale(1.1);
+}
+
+/* OVERLAY */
+.overlay {
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.6);
+    color:white;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    opacity:0;
+    transition:0.3s;
+}
+
+.card:hover .overlay {
+    opacity:1;
+}
+
+/* LIGHTBOX */
+.lightbox {
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.8);
+    display:none;
+    align-items:center;
+    justify-content:center;
+}
+
+.lightbox img {
+    width:60%;
+    border-radius:10px;
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:15px;
+    background:#3e2f2f;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg">
+<span></span><span></span><span></span>
+</div>
+
+<header>
+<div class="logo">Deepanshi</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="project.html">Projects</a>
+<a href="design.html">Design</a>
+<a href="certificate.html">Certificates</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<h1>MY CERTIFICATES</h1>
+
+<div class="gallery">
+
+<div class="card" onclick="openLightbox('c1.jpg')">
+<img src="c1.png">
+<div class="overlay">View</div>
+</div>
+
+<div class="card" onclick="openLightbox('c2.jpg')">
+<img src="c2.png">
+<div class="overlay">View</div>
+</div>
+
+<div class="card" onclick="openLightbox('c3.jpg')">
+<img src="c3.png">
+<div class="overlay">View</div>
+</div>
+
+<div class="card" onclick="openLightbox('c4.jpg')">
+<img src="c4.png">
+<div class="overlay">View</div>
+</div>
+
+</div>
+
+<!-- LIGHTBOX -->
+<div class="lightbox" id="lightbox" onclick="closeLightbox()">
+<img id="lightbox-img">
+</div>
+
+<footer>
+© 2026 Deepanshi | Certificates
+</footer>
+
+<script>
+function openLightbox(src){
+    document.getElementById("lightbox").style.display="flex";
+    document.getElementById("lightbox-img").src = src;
+}
+
+function closeLightbox(){
+    document.getElementById("lightbox").style.display="none";
+}
+</script>
+
+</body>
+</html>

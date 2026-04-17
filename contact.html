@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Contact</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:#f5efe6;
+}
+
+/* BACKGROUND ANIMATION */
+.bg span {
+    position:absolute;
+    width:200px;
+    height:200px;
+    background:rgba(166,124,82,0.2);
+    border-radius:50%;
+    animation: float 12s infinite;
+}
+
+.bg span:nth-child(1){ top:10%; left:20%; }
+.bg span:nth-child(2){ top:60%; left:70%; }
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-80px);}
+}
+
+/* NAVBAR */
+header {
+    display:flex;
+    justify-content:space-between;
+    padding:15px 50px;
+    background: rgba(62,47,47,0.9);
+    color:white;
+    position:sticky;
+    top:0;
+}
+
+.logo { font-size:22px; font-weight:bold; }
+
+nav a {
+    color:white;
+    margin:10px;
+    text-decoration:none;
+}
+
+/* CONTAINER */
+.container {
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:90vh;
+    gap:40px;
+    padding:20px;
+}
+
+/* FORM */
+.form-box {
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:320px;
+    box-shadow:0 10px 20px rgba(0,0,0,0.1);
+}
+
+.input-group {
+    position:relative;
+    margin:20px 0;
+}
+
+.input-group input,
+.input-group textarea {
+    width:100%;
+    padding:10px;
+    border:none;
+    border-bottom:2px solid #ccc;
+    outline:none;
+}
+
+.input-group label {
+    position:absolute;
+    top:10px;
+    left:0;
+    color:#777;
+    transition:0.3s;
+}
+
+.input-group input:focus ~ label,
+.input-group textarea:focus ~ label,
+.input-group input:valid ~ label,
+.input-group textarea:valid ~ label {
+    top:-10px;
+    font-size:12px;
+    color:#a67c52;
+}
+
+/* BUTTON */
+button {
+    width:100%;
+    padding:12px;
+    background:#3e2f2f;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#a67c52;
+}
+
+/* CONTACT INFO */
+.info {
+    max-width:300px;
+}
+
+.info h2 {
+    color:#3e2f2f;
+}
+
+.info p {
+    margin:10px 0;
+}
+
+/* SOCIAL */
+.social i {
+    font-size:20px;
+    margin-right:10px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.social i:hover {
+    color:#a67c52;
+    transform:scale(1.2);
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:15px;
+    background:#3e2f2f;
+    color:white;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .container {
+        flex-direction:column;
+        text-align:center;
+    }
+}
+</style>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="bg">
+<span></span>
+<span></span>
+</div>
+
+<header>
+<div class="logo">Deepanshi</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="project.html">Projects</a>
+<a href="design.html">Design</a>
+<a href="certificate.html">Certificates</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<div class="container">
+
+<!-- FORM -->
+<div class="form-box">
+<h2>Contact Me</h2>
+
+<form onsubmit="send(); return false;">
+
+<div class="input-group">
+<input type="text" required>
+<label>Name</label>
+</div>
+
+<div class="input-group">
+<input type="email" required>
+<label>Email</label>
+</div>
+
+<div class="input-group">
+<textarea rows="4" required></textarea>
+<label>Message</label>
+</div>
+
+<button>Send Message</button>
+
+</form>
+</div>
+
+<!-- INFO -->
+<div class="info">
+<h2>Get in Touch</h2>
+<p>Feel free to reach out for collaboration or queries.</p>
+
+<p>📧 Email: your@email.com</p>
+<p>📍 Location: India</p>
+
+<div class="social">
+<i class="fab fa-linkedin"></i>
+<i class="fab fa-github"></i>
+<i class="fab fa-instagram"></i>
+</div>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Deepanshi | Contact
+</footer>
+
+<script>
+function send(){
+    alert("✅ Message Sent Successfully!");
+}
+</script>
+
+</body>
+</html>

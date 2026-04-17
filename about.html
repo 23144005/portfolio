@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background:#f5efe6;
+    overflow-x:hidden;
+}
+
+/* SOFT MOVING BACKGROUND */
+.bg {
+    position:fixed;
+    width:100%;
+    height:100%;
+    z-index:-1;
+}
+
+.bg::before {
+    content:"";
+    position:absolute;
+    width:200%;
+    height:200%;
+    background: radial-gradient(circle,#e8d8c3 20%, transparent 70%);
+    animation: moveBg 20s linear infinite;
+    opacity:0.4;
+}
+
+@keyframes moveBg {
+    0% { transform:translate(0,0); }
+    50% { transform:translate(-100px,-100px); }
+    100% { transform:translate(0,0); }
+}
+
+/* NAVBAR */
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background: rgba(62,47,47,0.95);
+    position:sticky;
+    top:0;
+    z-index:100;
+}
+
+.logo {
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav a {
+    color:white;
+    margin:10px 15px;
+    text-decoration:none;
+    position:relative;
+}
+
+nav a::after {
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#a67c52;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav a:hover::after {
+    width:100%;
+}
+
+/* HEADING */
+h1 {
+    text-align:center;
+    margin:50px 0 20px;
+    color:#3e2f2f;
+}
+
+/* CONTAINER */
+.container {
+    width:85%;
+    margin:auto;
+}
+
+/* CARD DESIGN */
+.card {
+    background:white;
+    padding:30px;
+    margin:40px 0;
+    border-radius:20px;
+    box-shadow:0 15px 30px rgba(0,0,0,0.1);
+    opacity:0;
+    transform:translateY(50px);
+    transition:0.6s ease;
+}
+
+/* SHOW ANIMATION */
+.card.show {
+    opacity:1;
+    transform:translateY(0);
+}
+
+/* HOVER EFFECT */
+.card:hover {
+    transform:translateY(-5px);
+}
+
+/* TIMELINE */
+.timeline {
+    position:relative;
+    padding-left:25px;
+}
+
+.timeline::before {
+    content:"";
+    position:absolute;
+    left:5px;
+    top:0;
+    width:3px;
+    height:100%;
+    background:#a67c52;
+}
+
+.timeline li {
+    margin:15px 0;
+    list-style:none;
+    position:relative;
+}
+
+.timeline li::before {
+    content:"";
+    position:absolute;
+    left:-12px;
+    top:5px;
+    width:10px;
+    height:10px;
+    background:#a67c52;
+    border-radius:50%;
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:15px;
+    background:#3e2f2f;
+    color:white;
+    margin-top:40px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    header {
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .container {
+        width:95%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div class="bg"></div>
+
+<header>
+<div class="logo">Deepanshi</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="project.html">Projects</a>
+<a href="design.html">Design</a>
+<a href="certificate.html">Certificates</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<h1>About Me</h1>
+
+<div class="container">
+
+<!-- INTRO -->
+<div class="card">
+<h2> Introduction</h2>
+<p>
+I am a passionate UI/UX Designer and Developer focused on creating modern, user-friendly, 
+and visually appealing digital experiences. I specialize in clean design, usability, 
+and solving real-world user problems through intuitive interfaces.
+</p>
+</div>
+
+<!-- INTERNSHIP -->
+<div class="card">
+<h2> Internship Experience</h2>
+
+<ul class="timeline">
+<li>Performed UI/UX analysis of real-world websites</li>
+<li>Created wireframes and layout structures</li>
+<li>Identified broken links & missing assets</li>
+<li>Designed posters and event videos</li>
+<li>Improved overall user experience structure</li>
+</ul>
+
+</div>
+
+<!-- COMPANY -->
+<div class="card">
+<h2> Company</h2>
+
+<p><b>Shriram Software Solutions</b> is an IT company focused on delivering modern digital solutions.</p>
+
+<ul>
+<li>Web & Mobile App Development</li>
+<li>Software Consulting Services</li>
+<li>Digital Transformation Solutions</li>
+</ul>
+
+<p>Helping businesses scale and grow digitally </p>
+
+</div>
+
+</div>
+
+<footer>
+© 2026 Deepanshi | About Page
+</footer>
+
+<script>
+/* SCROLL ANIMATION */
+window.addEventListener("scroll", function(){
+    let cards = document.querySelectorAll(".card");
+
+    cards.forEach(card => {
+        let position = card.getBoundingClientRect().top;
+        let screenHeight = window.innerHeight;
+
+        if(position < screenHeight - 100){
+            card.classList.add("show");
+        }
+    });
+});
+</script>
+
+</body>
+</html>

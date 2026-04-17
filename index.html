@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Home</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#f5efe6,#e8d8c3);
+    overflow-x:hidden;
+}
+
+/* NAVBAR */
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    position:sticky;
+    top:0;
+    backdrop-filter: blur(10px);
+    background: rgba(62,47,47,0.8);
+    z-index:1000;
+}
+
+.logo {
+    color:white;
+    font-size:24px;
+    font-weight:bold;
+    letter-spacing:1px;
+}
+
+nav a {
+    color:white;
+    margin:15px;
+    text-decoration:none;
+    position:relative;
+}
+
+nav a::after {
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#a67c52;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav a:hover::after {
+    width:100%;
+}
+
+/* HERO SECTION */
+.hero {
+    display:flex;
+    align-items:center;
+    justify-content:space-around;
+    height:90vh;
+    padding:20px;
+}
+
+/* TEXT SIDE */
+.text {
+    max-width:500px;
+    animation: fadeUp 1s ease;
+}
+
+@keyframes fadeUp {
+    from {opacity:0; transform:translateY(50px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+.text h1 {
+    font-size:45px;
+    color:#3e2f2f;
+}
+
+.typing {
+    font-size:22px;
+    color:#a67c52;
+    height:30px;
+}
+
+/* BUTTON */
+button {
+    padding:12px 25px;
+    background:#3e2f2f;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+button:hover {
+    background:#a67c52;
+    transform:scale(1.05);
+}
+
+/* IMAGE SIDE */
+.image {
+    position:relative;
+}
+
+.image img {
+    width:280px;
+    height:280px;
+    border-radius:50%;
+    border:6px solid #a67c52;
+    box-shadow:0 0 30px rgba(166,124,82,0.6);
+    animation: float 4s infinite ease-in-out;
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-25px);}
+}
+
+/* SOCIAL ICONS */
+.social {
+    margin-top:20px;
+}
+
+.social i {
+    margin-right:15px;
+    font-size:22px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.social i:hover {
+    color:#a67c52;
+    transform:scale(1.2);
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:15px;
+    background:#3e2f2f;
+    color:white;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    .hero {
+        flex-direction:column;
+        text-align:center;
+    }
+}
+</style>
+
+<!-- Icons -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<header>
+<div class="logo">Deepanshi</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="project.html">Projects</a>
+<a href="design.html">Design</a>
+<a href="certificate.html">Certificates</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+
+<div class="text">
+<h1>Hello, I'm Deepanshi 👋</h1>
+
+<div class="typing" id="typing"></div>
+
+<p>I design modern, user-friendly and visually appealing digital experiences.</p>
+
+<button onclick="alert('Welcome to my portfolio 🚀')">Explore More</button>
+
+<div class="social">
+<i class="fab fa-linkedin"></i>
+<i class="fab fa-github"></i>
+<i class="fab fa-instagram"></i>
+</div>
+
+</div>
+
+<div class="image">
+<img src="D1.jpeg" alt="My Photo">
+</div>
+
+</section>
+
+<footer>
+© 2026 Deepanshi | Portfolio
+</footer>
+
+<script>
+const texts = ["UI/UX Designer","Web Developer","Creative Thinker"];
+let i=0, j=0;
+let currentText = "";
+let isDeleting = false;
+
+function type(){
+    currentText = texts[i];
+
+    if(!isDeleting){
+        document.getElementById("typing").innerHTML = currentText.substring(0,j++);
+    } else {
+        document.getElementById("typing").innerHTML = currentText.substring(0,j--);
+    }
+
+    if(j == currentText.length){
+        isDeleting = true;
+        setTimeout(type,1000);
+        return;
+    }
+
+    if(j == 0){
+        isDeleting = false;
+        i = (i+1) % texts.length;
+    }
+
+    setTimeout(type,100);
+}
+
+type();
+</script>
+
+</body>
+</html>

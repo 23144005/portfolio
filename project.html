@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Projects</title>
+
+<style>
+body {
+    margin:0;
+    font-family:'Segoe UI', sans-serif;
+    background: linear-gradient(120deg,#f5efe6,#e8d8c3);
+}
+
+/* NAVBAR */
+header {
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:15px 50px;
+    background: rgba(62,47,47,0.95);
+    position:sticky;
+    top:0;
+}
+
+.logo {
+    color:white;
+    font-size:22px;
+    font-weight:bold;
+}
+
+nav a {
+    color:white;
+    margin:10px 15px;
+    text-decoration:none;
+    position:relative;
+}
+
+nav a::after {
+    content:"";
+    position:absolute;
+    width:0%;
+    height:2px;
+    background:#a67c52;
+    left:0;
+    bottom:-5px;
+    transition:0.3s;
+}
+
+nav a:hover::after {
+    width:100%;
+}
+
+/* HEADING */
+h1 {
+    text-align:center;
+    margin:40px 0;
+    color:#3e2f2f;
+}
+
+/* GRID */
+.grid {
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+    gap:30px;
+    padding:20px 50px;
+}
+
+/* CARD */
+.card {
+    position:relative;
+    border-radius:15px;
+    overflow:hidden;
+    box-shadow:0 15px 25px rgba(0,0,0,0.1);
+    transition:0.4s;
+    animation:fadeUp 1s ease;
+}
+
+/* IMAGE */
+.card img {
+    width:100%;
+    height:220px;
+    object-fit:cover;
+    display:block;
+}
+
+/* OVERLAY */
+.overlay {
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.75);
+    color:white;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    opacity:0;
+    transition:0.4s;
+    text-align:center;
+    padding:20px;
+}
+
+.card:hover .overlay {
+    opacity:1;
+}
+
+.card:hover {
+    transform:translateY(-10px) scale(1.03);
+}
+
+/* BUTTONS */
+.buttons {
+    display:flex;
+    gap:10px;
+    margin-top:10px;
+}
+
+.buttons a {
+    padding:8px 15px;
+    background:#a67c52;
+    color:white;
+    text-decoration:none;
+    border-radius:6px;
+    font-size:14px;
+    transition:0.3s;
+}
+
+.buttons a:hover {
+    background:white;
+    color:#3e2f2f;
+}
+
+/* ANIMATION */
+@keyframes fadeUp {
+    from {opacity:0; transform:translateY(30px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+/* FOOTER */
+footer {
+    text-align:center;
+    padding:15px;
+    background:#3e2f2f;
+    color:white;
+    margin-top:30px;
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+    header {
+        flex-direction:column;
+        text-align:center;
+    }
+
+    .grid {
+        padding:20px;
+    }
+
+    .card img {
+        height:180px;
+    }
+}
+
+@media(max-width:480px){
+    .card img {
+        height:160px;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="logo">Deepanshi</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="about.html">About</a>
+<a href="project.html">Projects</a>
+<a href="design.html">Design</a>
+<a href="certificate.html">Certificates</a>
+<a href="contact.html">Contact</a>
+</nav>
+</header>
+
+<h1>My Projects</h1>
+
+<div class="grid">
+
+<!-- PROJECT 1 -->
+<div class="card">
+<img src="project1.png" alt="AI Poster">
+<div class="overlay">
+<h3>AI Poster</h3>
+<div class="buttons">
+<a href="https://canva.link/4mgsyt4xl1h0chs" target="_blank">Live</a>
+</div>
+</div>
+</div>
+
+<!-- PROJECT 2 -->
+<div class="card">
+<img src="project2.png" alt="Bliss Portfolio">
+<div class="overlay">
+<h3>Purely Bliss Portfolio</h3>
+<div class="buttons">
+<a href="https://canva.link/z1d8eqmklikscra" target="_blank">Live</a>
+</div>
+</div>
+</div>
+
+<!-- PROJECT 3 -->
+<div class="card">
+<img src="project3.png" alt="Poster">
+<div class="overlay">
+<h3>Poster</h3>
+<div class="buttons">
+<a href="https://canva.link/6afrnoe63w535rx" target="_blank">Live</a>
+</div>
+</div>
+</div>
+
+<!-- PROJECT 4 -->
+<div class="card">
+<img src="project4.png" alt="DSVV Wireframe">
+<div class="overlay">
+<h3>DSVV Website Wireframing</h3>
+<div class="buttons">
+<a href="https://canva.link/c14s0o3zw3ryt3m" target="_blank">Live</a>
+</div>
+</div>
+</div>
+
+<!-- PROJECT 5 -->
+<div class="card">
+<img src="project5.png" alt="AWGP Store">
+<div class="overlay">
+<h3>AWGP Store Wireframing</h3>
+<div class="buttons">
+<a href="https://canva.link/ey80ujtq186uozg" target="_blank">Live</a>
+</div>
+</div>
+</div>
+
+</div>
+
+<footer>
+© 2026 Deepanshi | Projects
+</footer>
+
+</body>
+</html>
